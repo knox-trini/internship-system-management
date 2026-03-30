@@ -1,135 +1,108 @@
-// components/Sidebar.tsx
-'use client';
+import React from 'react'
 
-import { useState } from 'react';
-import { 
-  LayoutDashboard, 
-  Inbox, 
-  BookOpen, 
-  CheckSquare, 
-  Users,
-  Menu,
-  X
-} from 'lucide-react';
+const navItems = [
+  {
+    label: 'Dashboard',
+    active: true,
+    icon: (
+      <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+        <rect x="3" y="3" width="7" height="7" rx="1" />
+        <rect x="14" y="3" width="7" height="7" rx="1" />
+        <rect x="3" y="14" width="7" height="7" rx="1" />
+        <rect x="14" y="14" width="7" height="7" rx="1" />
+      </svg>
+    ),
+  },
+  {
+    label: 'Inbox',
+    active: false,
+    icon: (
+      <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+        <polyline points="22,6 12,13 2,6" />
+      </svg>
+    ),
+  },
+  {
+    label: 'Lesson',
+    active: false,
+    icon: (
+      <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+        <rect x="3" y="3" width="18" height="18" rx="2" />
+        <line x1="9" y1="3" x2="9" y2="21" />
+        <line x1="15" y1="9" x2="21" y2="9" />
+        <line x1="15" y1="15" x2="21" y2="15" />
+      </svg>
+    ),
+  },
+  {
+    label: 'Task',
+    active: false,
+    icon: (
+      <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+        <rect x="3" y="3" width="18" height="18" rx="2" />
+        <polyline points="9,11 12,14 22,4" />
+        <line x1="3" y1="8" x2="21" y2="8" />
+      </svg>
+    ),
+  },
+  {
+    label: 'Group',
+    active: false,
+    icon: (
+      <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+        <circle cx="9" cy="7" r="4" />
+        <path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2" />
+        <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+        <path d="M21 21v-2a4 4 0 0 0-3-3.87" />
+      </svg>
+    ),
+  },
+]
 
-interface NavItemProps {
-  icon: any;
-  label: string;
-  active?: boolean;
-  onClick?: () => void;
-}
 
-export default function SideBar() {
-  const [isOpen, setIsOpen] = useState(false);
-  const [activeItem, setActiveItem] = useState('Dashboard');
-
-  const navItems = [
-    { icon: LayoutDashboard, label: 'Dashboard' },
-    { icon: Inbox, label: 'Inbox' },
-    { icon: BookOpen, label: 'Lesson' },
-    { icon: CheckSquare, label: 'Task' },
-    { icon: Users, label: 'Group' },
-  ];
-
-  const friends = [
-    { name: 'Bagas Mahpie', badge: 'Friend' },
-    { name: 'Sir Dandy', badge: 'Old Friend' },
-    { name: 'Jhon Tosan', badge: 'Friend' },
-  ];
-
+const SideBar = () => {
   return (
-    <>
-      {/* Mobile Menu Button */}
-      <button
-        onClick={() => setIsOpen(true)}
-        className="lg:hidden fixed top-4 left-4 z-50 p-2 bg-blue-600 text-white rounded-lg shadow-lg hover:bg-blue-700 transition-colors"
-      >
-        <Menu size={20} />
-      </button>
+    <div className="w-[220px] h-screen bg-white flex flex-col px-5 py-6 border-r border-gray-100 shadow-sm">
 
-      {/* Overlay */}
-      {isOpen && (
-        <div
-          className="lg:hidden fixed inset-0 bg-black/50 z-40 transition-opacity"
-          onClick={() => setIsOpen(false)}
-        />
-      )}
-
-      {/* Sidebar */}
-      <aside
-        className={`
-          fixed lg:static top-0 left-0 h-full w-64 bg-white border-r border-gray-200 
-          flex flex-col transform transition-transform duration-300 ease-in-out z-50
-          ${isOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}
-          shadow-xl lg:shadow-none
-        `}
-      >
-        {/* Header */}
-        <div className="p-6 border-b border-gray-200">
-          <div className="flex justify-between items-center">
-            <h2 className="text-2xl font-bold text-gray-800">Course</h2>
-            <button
-              onClick={() => setIsOpen(false)}
-              className="lg:hidden p-1 hover:bg-gray-100 rounded-lg"
-            >
-              <X size={18} className="text-gray-500" />
-            </button>
-          </div>
+      {/* Logo */}
+      <div className="flex items-center gap-2.5 mb-8">
+        <div className="w-9 h-9 bg-indigo-600 rounded-xl flex items-center justify-center shadow-md">
+          <svg className="w-5 h-5 text-white" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+          </svg>
         </div>
+        <span className="text-[18px] font-bold text-gray-900 tracking-tight">Coursue</span>
+      </div>
 
-        {/* Navigation */}
-        <nav className="flex-1 px-4 py-6">
-          <h3 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">
-            OVERVIEW
-          </h3>
-          <div className="space-y-1">
-            {navItems.map((item) => (
-              <NavItem
-                key={item.label}
-                icon={item.icon}
-                label={item.label}
-                active={activeItem === item.label}
-                onClick={() => setActiveItem(item.label)}
-              />
-            ))}
-          </div>
-
-          {/* Friends Section */}
-          <div className="mt-8">
-            <h3 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">
-              FRIENDS
-            </h3>
-            <div className="space-y-2">
-              {friends.map((friend) => (
-                <div key={friend.name} className="flex justify-between items-center py-1">
-                  <span className="text-sm text-gray-700">{friend.name}</span>
-                  <span className="text-xs text-gray-500 bg-gray-100 px-2 py-0.5 rounded">
-                    {friend.badge}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
+      {/* Overview Section */}
+      <div className="mb-2">
+        <p className="text-[10px] font-semibold tracking-widest text-gray-400 uppercase mb-3">
+          Overview
+        </p>
+        <nav className="flex flex-col gap-1">
+          {navItems.map((item) => (
+            <button
+              key={item.label}
+              className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-150 w-full text-left
+                ${item.active
+                  ? 'bg-indigo-600 text-white shadow-md shadow-indigo-200'
+                  : 'text-gray-500 hover:bg-gray-50 hover:text-gray-800'
+                }`}
+            >
+              <span className={item.active ? 'text-white' : 'text-gray-400'}>
+                {item.icon}
+              </span>
+              {item.label}
+            </button>
+          ))}
         </nav>
-      </aside>
-    </>
-  );
+      </div>
+
+      
+
+    </div>
+  )
 }
 
-function NavItem({ icon: Icon, label, active = false, onClick }: NavItemProps) {
-  return (
-    <div
-      onClick={onClick}
-      className={`
-        flex items-center gap-3 px-3 py-2 rounded-lg cursor-pointer transition-colors
-        ${active 
-          ? 'bg-blue-50 text-blue-600' 
-          : 'text-gray-600 hover:bg-gray-50'
-        }
-      `}
-    >
-      <Icon size={18} />
-      <span className="text-sm font-medium">{label}</span>
-    </div>
-  );
-}
+export default SideBar
