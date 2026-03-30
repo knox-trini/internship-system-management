@@ -1,8 +1,13 @@
+'use client'
 import React from 'react'
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+import path from 'path'
 
 const navItems = [
   {
     label: 'Dashboard',
+    link:'/',
     active: true,
     icon: (
       <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
@@ -15,6 +20,7 @@ const navItems = [
   },
   {
     label: 'Inbox',
+    link:'/inbox',
     active: false,
     icon: (
       <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
@@ -25,6 +31,7 @@ const navItems = [
   },
   {
     label: 'Lesson',
+    link:'/',
     active: false,
     icon: (
       <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
@@ -38,6 +45,7 @@ const navItems = [
   {
     label: 'Task',
     active: false,
+    link:'/',
     icon: (
       <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
         <rect x="3" y="3" width="18" height="18" rx="2" />
@@ -46,22 +54,41 @@ const navItems = [
       </svg>
     ),
   },
-  {
-    label: 'Group',
+  // {
+  //   label: 'Group',
+  //   active: false,
+  //   icon: (
+  //     <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+  //       <circle cx="9" cy="7" r="4" />
+  //       <path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2" />
+  //       <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+  //       <path d="M21 21v-2a4 4 0 0 0-3-3.87" />
+  //     </svg>
+  //   ),
+  // },
+   {
+    label: 'new student',
+    link:'/new-student',
     active: false,
     icon: (
       <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-        <circle cx="9" cy="7" r="4" />
-        <path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2" />
-        <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-        <path d="M21 21v-2a4 4 0 0 0-3-3.87" />
+        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+        <polyline points="22,6 12,13 2,6" />
       </svg>
     ),
   },
+
 ]
 
 
+
+
+
 const SideBar = () => {
+  const pathname = usePathname()
+  console.log({pathname})
+
+
   return (
     <div className="w-[220px] h-screen bg-white flex flex-col px-5 py-6 border-r border-gray-100 shadow-sm">
 
@@ -82,10 +109,12 @@ const SideBar = () => {
         </p>
         <nav className="flex flex-col gap-1">
           {navItems.map((item) => (
-            <button
+            <Link
+            href= {item.link}
               key={item.label}
               className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-150 w-full text-left
-                ${item.active
+                
+                ${item.link === pathname
                   ? 'bg-indigo-600 text-white shadow-md shadow-indigo-200'
                   : 'text-gray-500 hover:bg-gray-50 hover:text-gray-800'
                 }`}
@@ -94,7 +123,7 @@ const SideBar = () => {
                 {item.icon}
               </span>
               {item.label}
-            </button>
+            </Link>
           ))}
         </nav>
       </div>
@@ -104,5 +133,6 @@ const SideBar = () => {
     </div>
   )
 }
+
 
 export default SideBar
